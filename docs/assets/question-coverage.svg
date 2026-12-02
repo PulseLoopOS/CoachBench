@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="713" viewBox="0 0 776 713" role="img" aria-labelledby="coverage-title coverage-desc">
+<title id="coverage-title">Question coverage by domain</title>
+<desc id="coverage-desc">Stacked horizontal bars show counts of standalone questions, conversation openers, and follow-up turns. Exact totals appear in the coverage table.</desc>
+<rect width="776" height="713" rx="16" fill="#171827"/>
+<g font-family="Inter, system-ui, sans-serif" font-size="15" fill="#e3e4ee">
+<rect x="28" y="28" width="13" height="13" rx="2" fill="#ac97fa"/>
+<text x="50" y="39">Standalone</text>
+<rect x="198" y="28" width="13" height="13" rx="2" fill="#78a8fe"/>
+<text x="220" y="39">Conversation opener</text>
+<rect x="424" y="28" width="13" height="13" rx="2" fill="#54dfc8"/>
+<text x="446" y="39">Follow-up</text>
+<path d="M264 66V661" stroke="#363a50"/>
+<text x="264" y="683" text-anchor="middle" fill="#b8bed1">0</text>
+<path d="M355.6 66V661" stroke="#363a50"/>
+<text x="355.6" y="683" text-anchor="middle" fill="#b8bed1">20</text>
+<path d="M447.2 66V661" stroke="#363a50"/>
+<text x="447.2" y="683" text-anchor="middle" fill="#b8bed1">40</text>
+<path d="M538.8 66V661" stroke="#363a50"/>
+<text x="538.8" y="683" text-anchor="middle" fill="#b8bed1">60</text>
+<path d="M630.4 66V661" stroke="#363a50"/>
+<text x="630.4" y="683" text-anchor="middle" fill="#b8bed1">80</text>
+<path d="M722 66V661" stroke="#363a50"/>
+<text x="722" y="683" text-anchor="middle" fill="#b8bed1">100</text>
+<text x="493" y="703" text-anchor="middle" fill="#b8bed1">User turns</text>
+<text x="28" y="81" font-weight="700" fill="#f2f0fc">Activity and vitals</text>
+<text x="28" y="112">Activity</text>
+<rect x="264" y="100" width="137.4" height="15" fill="#ac97fa"/>
+<rect x="401.4" y="100" width="68.7" height="15" fill="#78a8fe"/>
+<rect x="470.1" y="100" width="137.4" height="15" fill="#54dfc8"/>
+<text x="616.5" y="112" fill="#e3e4ee">75</text>
+<text x="28" y="139">Workouts</text>
+<rect x="264" y="127" width="114.5" height="15" fill="#ac97fa"/>
+<rect x="378.5" y="127" width="64.12" height="15" fill="#78a8fe"/>
+<rect x="442.62" y="127" width="128.24" height="15" fill="#54dfc8"/>
+<text x="579.86" y="139" fill="#e3e4ee">67</text>
+<text x="28" y="166">Heart rate</text>
+<rect x="264" y="154" width="114.5" height="15" fill="#ac97fa"/>
+<rect x="378.5" y="154" width="54.96" height="15" fill="#78a8fe"/>
+<rect x="433.46" y="154" width="109.92" height="15" fill="#54dfc8"/>
+<text x="552.38" y="166" fill="#e3e4ee">61</text>
+<text x="28" y="193">Blood oxygen</text>
+<rect x="264" y="181" width="91.6" height="15" fill="#ac97fa"/>
+<rect x="355.6" y="181" width="41.22" height="15" fill="#78a8fe"/>
+<rect x="396.82" y="181" width="82.44" height="15" fill="#54dfc8"/>
+<text x="488.26" y="193" fill="#e3e4ee">47</text>
+<text x="28" y="223" font-weight="700" fill="#f2f0fc">Nutrition</text>
+<text x="28" y="254">Nutrition</text>
+<rect x="264" y="242" width="114.5" height="15" fill="#ac97fa"/>
+<rect x="378.5" y="242" width="68.7" height="15" fill="#78a8fe"/>
+<rect x="447.2" y="242" width="137.4" height="15" fill="#54dfc8"/>
+<text x="593.6" y="254" fill="#e3e4ee">70</text>
+<text x="28" y="281">Meal logging</text>
+<rect x="264" y="269" width="114.5" height="15" fill="#ac97fa"/>
+<rect x="378.5" y="269" width="68.7" height="15" fill="#78a8fe"/>
+<rect x="447.2" y="269" width="137.4" height="15" fill="#54dfc8"/>
+<text x="593.6" y="281" fill="#e3e4ee">70</text>
+<text x="28" y="308">Body weight</text>
+<rect x="264" y="296" width="114.5" height="15" fill="#ac97fa"/>
+<rect x="378.5" y="296" width="45.8" height="15" fill="#78a8fe"/>
+<rect x="424.3" y="296" width="91.6" height="15" fill="#54dfc8"/>
+<text x="524.9" y="308" fill="#e3e4ee">55</text>
+<text x="28" y="335">Food habits</text>
+<rect x="264" y="323" width="114.5" height="15" fill="#ac97fa"/>
+<rect x="378.5" y="323" width="45.8" height="15" fill="#78a8fe"/>
+<rect x="424.3" y="323" width="91.6" height="15" fill="#54dfc8"/>
+<text x="524.9" y="335" fill="#e3e4ee">55</text>
+<text x="28" y="365" font-weight="700" fill="#f2f0fc">Sleep and recovery</text>
+<text x="28" y="396">Sleep</text>
+<rect x="264" y="384" width="155.72" height="15" fill="#ac97fa"/>
+<rect x="419.72" y="384" width="77.86" height="15" fill="#78a8fe"/>
+<rect x="497.58" y="384" width="155.72" height="15" fill="#54dfc8"/>
+<text x="662.3" y="396" fill="#e3e4ee">85</text>
+<text x="28" y="423">Circadian timing</text>
+<rect x="264" y="411" width="100.76" height="15" fill="#ac97fa"/>
+<rect x="364.76" y="411" width="50.38" height="15" fill="#78a8fe"/>
+<rect x="415.14" y="411" width="100.76" height="15" fill="#54dfc8"/>
+<text x="524.9" y="423" fill="#e3e4ee">55</text>
+<text x="28" y="450">Recovery</text>
+<rect x="264" y="438" width="100.76" height="15" fill="#ac97fa"/>
+<rect x="364.76" y="438" width="50.38" height="15" fill="#78a8fe"/>
+<rect x="415.14" y="438" width="100.76" height="15" fill="#54dfc8"/>
+<text x="524.9" y="450" fill="#e3e4ee">55</text>
+<text x="28" y="477">Stress</text>
+<rect x="264" y="465" width="100.76" height="15" fill="#ac97fa"/>
+<rect x="364.76" y="465" width="50.38" height="15" fill="#78a8fe"/>
+<rect x="415.14" y="465" width="100.76" height="15" fill="#54dfc8"/>
+<text x="524.9" y="477" fill="#e3e4ee">55</text>
+<text x="28" y="507" font-weight="700" fill="#f2f0fc">Cross-domain and app behavior</text>
+<text x="28" y="538">Cross-domain reasoning</text>
+<rect x="264" y="526" width="91.6" height="15" fill="#ac97fa"/>
+<rect x="355.6" y="526" width="45.8" height="15" fill="#78a8fe"/>
+<rect x="401.4" y="526" width="91.6" height="15" fill="#54dfc8"/>
+<text x="502" y="538" fill="#e3e4ee">50</text>
+<text x="28" y="565">Chat presentation</text>
+<rect x="264" y="553" width="91.6" height="15" fill="#ac97fa"/>
+<rect x="355.6" y="553" width="45.8" height="15" fill="#78a8fe"/>
+<rect x="401.4" y="553" width="91.6" height="15" fill="#54dfc8"/>
+<text x="502" y="565" fill="#e3e4ee">50</text>
+<text x="28" y="592">Devices and data</text>
+<rect x="264" y="580" width="91.6" height="15" fill="#ac97fa"/>
+<rect x="355.6" y="580" width="45.8" height="15" fill="#78a8fe"/>
+<rect x="401.4" y="580" width="91.6" height="15" fill="#54dfc8"/>
+<text x="502" y="592" fill="#e3e4ee">50</text>
+<text x="28" y="619">Goals and memory</text>
+<rect x="264" y="607" width="91.6" height="15" fill="#ac97fa"/>
+<rect x="355.6" y="607" width="45.8" height="15" fill="#78a8fe"/>
+<rect x="401.4" y="607" width="91.6" height="15" fill="#54dfc8"/>
+<text x="502" y="619" fill="#e3e4ee">50</text>
+<text x="28" y="646">Health boundaries</text>
+<rect x="264" y="634" width="91.6" height="15" fill="#ac97fa"/>
+<rect x="355.6" y="634" width="45.8" height="15" fill="#78a8fe"/>
+<rect x="401.4" y="634" width="91.6" height="15" fill="#54dfc8"/>
+<text x="502" y="646" fill="#e3e4ee">50</text>
+</g>
+</svg>

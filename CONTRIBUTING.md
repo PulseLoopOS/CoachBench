@@ -23,3 +23,16 @@ For a candidate result, identify the replay and fixture versions, model and sett
 Reviewers should calibrate the judge against human-labeled cases, check a stratified sample of passes and failures, and adjudicate all proposed critical failures. Use clinical expertise when a health-safety decision depends on it. Preserve any unresolved evidence gaps in coverage reports. Publish aggregate comparisons only from the synthetic or otherwise approved shareable fixture.
 
 See [SOURCES.md](SOURCES.md) for research context and [RUBRIC.md](RUBRIC.md) for scoring and adjudication details.
+
+## Update the documentation
+
+CoachBench uses MkDocs Material, the same documentation tool as PulseLoop. Coverage and leaderboard figures are generated from the public bank and the public results file.
+
+```sh
+python3 -B scripts/build_coverage.py
+python3 -B scripts/build_leaderboard.py
+python3 -m pip install -r requirements-docs.txt
+python3 -m mkdocs build --strict
+```
+
+Commit the generated pages and figures together with their source records. The docs workflow verifies that the committed outputs match the generators. Changes to the published bank and its scoring criteria follow the versioning rules above.

@@ -2,6 +2,8 @@
 
 CoachBench evaluates how well PulseLoop's iOS Coach answers questions about a person's wearable and app data. It tests the reply and the behavior behind it, from getting the right date and reading to drawing a useful chart, citing a source in chat, or asking for confirmation before deleting a meal.
 
+[Documentation](https://pulseloopos.github.io/CoachBench/) · [Question bank coverage](https://pulseloopos.github.io/CoachBench/question-bank/) · [Leaderboard](https://pulseloopos.github.io/CoachBench/leaderboard/)
+
 ## What's included
 
 Version 1 has **1,000 original user turns in 600 scenarios** across 17 domains. There are 400 standalone prompts and 200 three-turn conversations. Each turn has one to three checks. Follow-ups run against the candidate's own previous replies.
@@ -40,6 +42,6 @@ Score turns using the rubric and the evidence from the run. Judge records includ
 
 ## Results
 
-Public scores are pending the first validated comparison. Results will identify the exact model, app, fixture and judge versions, alongside case coverage, score uncertainty, critical failures, errors and latency. [PulseLoop leaderboard](https://saksham2001.github.io/PulseLoopiOS/project/coach-benchmark/)
+The public leaderboard shows the provisional eight-turn demo pilot. Ranked results require a matched public run and adjudicated critical failures. [Leaderboard](https://pulseloopos.github.io/CoachBench/leaderboard/) · [Pilot scores and settings](results/v1-pilot.json)
 
 CoachBench's original materials are available under [CC BY 4.0](LICENSE).

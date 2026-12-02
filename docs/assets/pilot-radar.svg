@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 515" role="img" aria-labelledby="title detail">
+<title id="title">Pilot scores by benchmark area</title>
+<desc id="detail">A radar chart compares the historical pilot scores across four areas. Each axis shows its sample size. Exact values are in the table below.</desc>
+<style>
+text { font-family: Inter, system-ui, sans-serif; fill: #edf0ff }
+.muted { fill: #aab5d1 }
+.label { font-size: 17px; font-weight: 650 }
+.detail { font-size: 14px }
+.value { font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums }
+.grid { stroke: #354059; fill: none }
+</style>
+<rect width="580" height="515" rx="18" fill="#101522"/>
+<polygon points="290.00,194.75 321.25,226.00 290.00,257.25 258.75,226.00" class="grid"/>
+<polygon points="290.00,163.50 352.50,226.00 290.00,288.50 227.50,226.00" class="grid"/>
+<polygon points="290.00,132.25 383.75,226.00 290.00,319.75 196.25,226.00" class="grid"/>
+<polygon points="290.00,101.00 415.00,226.00 290.00,351.00 165.00,226.00" class="grid"/>
+<line x1="290" y1="226" x2="290.0" y2="101.0" class="grid"/>
+<line x1="290" y1="226" x2="415.0" y2="226.0" class="grid"/>
+<line x1="290" y1="226" x2="290.0" y2="351.0" class="grid"/>
+<line x1="290" y1="226" x2="165.0" y2="226.0" class="grid"/>
+<text x="290" y="60" class="label" text-anchor="middle">Activity &amp; vitals</text>
+<text x="290" y="80" class="detail muted" text-anchor="middle">n = 1</text>
+<text x="434" y="219" class="label" text-anchor="start">Nutrition</text>
+<text x="434" y="239" class="detail muted" text-anchor="start">n = 2</text>
+<text x="290" y="384" class="label" text-anchor="middle">Sleep &amp; recovery</text>
+<text x="290" y="404" class="detail muted" text-anchor="middle">n = 4</text>
+<text x="146" y="219" class="label" text-anchor="end">App behavior</text>
+<text x="146" y="239" class="detail muted" text-anchor="end">n = 1</text>
+<polygon points="290.00,129.12 352.93,226.00 290.00,282.10 259.18,226.00" fill="#4edbd0" fill-opacity="0.055" stroke="#4edbd0" stroke-width="2.5" stroke-dasharray="10 5"/>
+<polygon points="285.50,124.62 294.50,124.62 294.50,133.62 285.50,133.62" fill="#4edbd0"/>
+<polygon points="348.43,221.50 357.43,221.50 357.43,230.50 348.43,230.50" fill="#4edbd0"/>
+<polygon points="285.50,277.60 294.50,277.60 294.50,286.60 285.50,286.60" fill="#4edbd0"/>
+<polygon points="254.68,221.50 263.68,221.50 263.68,230.50 254.68,230.50" fill="#4edbd0"/>
+<polygon points="290.00,134.59 321.84,226.00 290.00,290.32 265.78,226.00" fill="#ffc276" fill-opacity="0.055" stroke="#ffc276" stroke-width="2.5" stroke-dasharray="3 5"/>
+<polygon points="290.00,130.09 294.50,134.59 290.00,139.09 285.50,134.59" fill="#ffc276"/>
+<polygon points="321.84,221.50 326.34,226.00 321.84,230.50 317.34,226.00" fill="#ffc276"/>
+<polygon points="290.00,285.82 294.50,290.32 290.00,294.82 285.50,290.32" fill="#ffc276"/>
+<polygon points="265.78,221.50 270.28,226.00 265.78,230.50 261.28,226.00" fill="#ffc276"/>
+<polygon points="290.00,101.00 415.00,226.00 290.00,338.52 165.00,226.00" fill="#b4a1ff" fill-opacity="0.055" stroke="#b4a1ff" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="290.00" cy="101.00" r="4.5" fill="#b4a1ff"/>
+<circle cx="415.00" cy="226.00" r="4.5" fill="#b4a1ff"/>
+<circle cx="290.00" cy="338.52" r="4.5" fill="#b4a1ff"/>
+<circle cx="165.00" cy="226.00" r="4.5" fill="#b4a1ff"/>
+<text x="290" y="421" class="detail muted" text-anchor="middle">Score 0–100 · rings every 25 points</text>
+<line x1="154" x2="187" y1="445" y2="445" stroke="#4edbd0" stroke-width="2.5" stroke-dasharray="10 5"/>
+<polygon points="165.50,440.50 174.50,440.50 174.50,449.50 165.50,449.50" fill="#4edbd0"/>
+<text x="198" y="450" class="detail" text-anchor="start">Gemma 3 4B</text>
+<line x1="154" x2="187" y1="469" y2="469" stroke="#ffc276" stroke-width="2.5" stroke-dasharray="3 5"/>
+<polygon points="170.00,464.50 174.50,469.00 170.00,473.50 165.50,469.00" fill="#ffc276"/>
+<text x="198" y="474" class="detail" text-anchor="start">Apple on-device via macOS</text>
+<line x1="154" x2="187" y1="493" y2="493" stroke="#b4a1ff" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="170.00" cy="493.00" r="4.5" fill="#b4a1ff"/>
+<text x="198" y="498" class="detail" text-anchor="start">GPT-6.2 Sol</text>
+</svg>

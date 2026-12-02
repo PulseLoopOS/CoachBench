@@ -1,0 +1,63 @@
+site_name: CoachBench
+site_description: Evaluate the PulseLoop health coach against wearable and app data.
+site_url: https://pulseloopos.github.io/CoachBench/
+repo_name: PulseLoopOS/CoachBench
+repo_url: https://github.com/PulseLoopOS/CoachBench
+edit_uri: edit/main/docs/
+copyright: CoachBench is licensed under CC BY 4.0.
+
+theme:
+  name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.instant
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Question bank: question-bank.md
+  - Leaderboard: leaderboard.md
+  - Methodology: methodology.md
