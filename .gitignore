@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+*.store
+*.store-wal
+*.store-shm
+*.xcresult/
+captures/
+private/
+runs/

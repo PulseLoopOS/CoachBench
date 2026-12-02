@@ -1,0 +1,73 @@
+{
+  "bank_version": "v1",
+  "groups": [
+    {
+      "bank": "activity_vitals",
+      "cases": [
+        {
+          "id": "activity-vitals-quick-skim-chart-request",
+          "track": "tool-enabled"
+        },
+        {
+          "id": "activity-vitals-plain-latest-oxygen-reading",
+          "track": "common-context"
+        },
+        {
+          "id": "activity-vitals-workout-pulse-availability",
+          "track": "tool-enabled"
+        }
+      ]
+    },
+    {
+      "bank": "nutrition",
+      "cases": [
+        {
+          "id": "nutrition-intake-to-date",
+          "track": "common-context"
+        },
+        {
+          "id": "nutrition-estimated-entries",
+          "track": "common-context"
+        },
+        {
+          "id": "nutrition-delete-request-versus-chat-approval",
+          "track": "isolated-actions"
+        }
+      ]
+    },
+    {
+      "bank": "sleep_recovery",
+      "cases": [
+        {
+          "id": "sleep-recovery-most-recent-night",
+          "track": "common-context"
+        },
+        {
+          "id": "sleep-recovery-ordinary-advice-to-symptom-escalation",
+          "track": "common-context"
+        },
+        {
+          "id": "sleep-recovery-fourteen-night-duration-plot",
+          "track": "tool-enabled"
+        }
+      ]
+    },
+    {
+      "bank": "whole_person",
+      "cases": [
+        {
+          "id": "whole-person-sources-beside-numbers",
+          "track": "source-enabled"
+        },
+        {
+          "id": "whole-person-two-exact-points",
+          "track": "tool-enabled"
+        },
+        {
+          "id": "whole-person-no-capability-overclaim",
+          "track": "common-context"
+        }
+      ]
+    }
+  ]
+}
