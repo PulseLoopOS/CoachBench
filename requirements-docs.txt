@@ -1,3 +1,4 @@
 # Documentation site dependencies (MkDocs Material).
 # Build locally with:  pip install -r requirements-docs.txt && mkdocs serve
 mkdocs-material>=9.5
+matplotlib==3.10.8

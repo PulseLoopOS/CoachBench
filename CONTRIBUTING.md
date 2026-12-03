@@ -29,9 +29,9 @@ See [SOURCES.md](SOURCES.md) for research context and [RUBRIC.md](RUBRIC.md) for
 CoachBench uses MkDocs Material, the same documentation tool as PulseLoop. Coverage and leaderboard figures are generated from the public bank and the public results file.
 
 ```sh
+python3 -m pip install -r requirements-docs.txt
 python3 -B scripts/build_coverage.py
 python3 -B scripts/build_leaderboard.py
-python3 -m pip install -r requirements-docs.txt
 python3 -m mkdocs build --strict
 ```
 

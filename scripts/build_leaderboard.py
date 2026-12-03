@@ -3,11 +3,12 @@
 import argparse
 from collections import Counter
 from html import escape
-from math import cos, isclose, sin, tau
+from math import cos, isclose, isfinite, sin, tau
 from pathlib import Path
 from statistics import mean
 
 from build_coverage import BANK_NAMES, DOMAINS, load_coverage
+from leaderboard_radar import render_radar
 from validate import BANKS, DATA, VERSION, read_json, require, validate_bank, validate_pilot
 
 
@@ -267,8 +268,14 @@ def load_cohort(result, entries, total, groups):
                 f"{name}: incomplete scenarios")
         require(capture["follow_ups"] == total["followups"], f"{name}: incomplete follow-ups")
         require(overall["response_errors"] == capture["errors"], f"{name}: mismatched response failures")
+        require(type(capture["errors"]) is int and 0 <= capture["errors"] <= capture["turns"],
+                f"{name}: invalid response failure count")
         require(overall["secondary_reviewed_turns"] == capture["success"] == capture["turns"] - capture["errors"],
                 f"{name}: incomplete second reviews")
+        median = capture["median_end_to_end_seconds"]
+        p95 = capture["p95_end_to_end_seconds"]
+        require(all(type(value) in (int, float) and isfinite(value) for value in (median, p95))
+                and 0 <= median <= p95, f"{name}: invalid turn times")
         require(profile["banks"].keys() == groups.keys(), f"{name}: missing or unexpected banks")
         expected_domains = {f"{bank}/{domain}" for bank, domains in groups.items() for domain in domains}
         require(set(profile["domains"]) == expected_domains, f"{name}: missing or unexpected domains")
@@ -293,17 +300,27 @@ def load_cohort(result, entries, total, groups):
     return output
 
 
-def leaderboard(cohorts, total):
-    profiles = sorted((profile for group in cohorts.values() for profile in group),
-                      key=lambda profile: -profile["overall"][MEAN])
-    return "\n".join([
+def leaderboard(profiles, total):
+    lines = [
         "# Leaderboard", "",
         f'{total["turns"]:,} turns per profile · [Methodology](methodology.md)', "",
-        "| Model | Score / 100 |",
-        "| --- | ---: |",
-        *(f'| {profile["label"]} | {profile["overall"][MEAN]:.2f} |' for profile in profiles),
-        "", "[Hosted breakdown](hosted-cohort.md) · [Local breakdown](local-cohort.md)", "",
+        "| Model | Score / 100 | Failure rate | Median time | P95 time |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for profile in profiles:
+        capture = profile["capture"]
+        failure_rate = capture["errors"] / capture["turns"]
+        lines.append(
+            f'| {profile["label"]} | {profile["overall"][MEAN]:.2f} | {failure_rate:.1%} | '
+            f'{capture["median_end_to_end_seconds"]:.2f} s | {capture["p95_end_to_end_seconds"]:.2f} s |'
+        )
+    lines.extend([
+        "", "Times are end to end and include failed turns.", "",
+        "![Radar comparing all four models across activity and vitals, nutrition, sleep and recovery, "
+        "and cross-domain app behavior.](assets/leaderboard-radar.svg){ .bench-figure }", "",
+        "[Hosted breakdown](hosted-cohort.md) · [Local breakdown](local-cohort.md)", "",
     ])
+    return "\n".join(lines)
 
 
 def breakdown(track, title, profiles, groups):
@@ -351,7 +368,14 @@ def main():
               for bank, (_, domains) in coverage.items()}
     cohorts = {track: load_cohort(ROOT / f"results/{VERSION}-{track}-context.json", entries, total, groups)
                for track, (_, entries) in COHORTS.items()}
-    outputs = {"docs/leaderboard.md": leaderboard(cohorts, total)}
+    profiles = sorted((profile for group in cohorts.values() for profile in group),
+                      key=lambda profile: -profile["overall"][MEAN])
+    series = [(profile["label"], profile["color"], [profile["banks"][key][MEAN] for key in BANK_NAMES])
+              for profile in profiles]
+    outputs = {
+        "docs/leaderboard.md": leaderboard(profiles, total),
+        "docs/assets/leaderboard-radar.svg": render_radar(series),
+    }
     for track, profiles in cohorts.items():
         outputs[f"docs/{track}-cohort.md"] = breakdown(track, COHORTS[track][0], profiles, groups)
         outputs[f"docs/assets/{track}-cohort-radar.svg"] = radar(profiles)

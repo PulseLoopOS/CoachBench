@@ -54,7 +54,8 @@
         "complete_scenarios": 600,
         "expected_scenarios": 600,
         "expected_turns": 1000,
-        "median_end_to_end_seconds": 11.07
+        "median_end_to_end_seconds": 11.07,
+        "p95_end_to_end_seconds": 19.58
       },
       "apple": {
         "turns": 1000,
@@ -68,7 +69,8 @@
         "complete_scenarios": 600,
         "expected_scenarios": 600,
         "expected_turns": 1000,
-        "median_end_to_end_seconds": 11.2
+        "median_end_to_end_seconds": 11.2,
+        "p95_end_to_end_seconds": 25.04
       }
     }
   },

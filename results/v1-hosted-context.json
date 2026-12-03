@@ -65,7 +65,8 @@
         "complete_scenarios": 600,
         "expected_scenarios": 600,
         "expected_turns": 1000,
-        "median_end_to_end_seconds": 3.37
+        "median_end_to_end_seconds": 3.37,
+        "p95_end_to_end_seconds": 5.52
       },
       "gpt-6.1-terra": {
         "turns": 1000,
@@ -83,7 +84,8 @@
         "complete_scenarios": 600,
         "expected_scenarios": 600,
         "expected_turns": 1000,
-        "median_end_to_end_seconds": 4.95
+        "median_end_to_end_seconds": 4.95,
+        "p95_end_to_end_seconds": 8.27
       }
     }
   },

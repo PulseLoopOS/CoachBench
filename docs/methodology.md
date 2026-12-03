@@ -32,3 +32,9 @@ Reviewers score applicable dimensions from 0 to 4. A turn’s 0–100 score is i
 4. Report turn coverage, overall and per-area scores, generation failures, critical failure rates, and latency. Keep comparisons within the same track and fixture.
 
 Private device snapshots support app diagnosis. The public leaderboard uses the app’s synthetic demo fixture and publishes only derived statistics. [Benchmark sources](https://github.com/PulseLoopOS/CoachBench/blob/main/SOURCES.md)
+
+## Leaderboard metrics
+
+- **Failure rate** is the share of attempted turns that failed to return a usable Coach response.
+- **Median and P95 time** cover the entire Coach turn through response generation or failure. Timings include failed attempts and end before rendering. P95 uses the nearest rank, the 950th shortest time out of 1,000 attempts per model.
+- **Radar scores** are the mean scores for the four benchmark areas, each covering 250 turns per model.
