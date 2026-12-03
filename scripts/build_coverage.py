@@ -150,8 +150,7 @@ def build_page(coverage):
         "",
         f"The [pilot selection]({PUBLIC_DATA}/pilot.json) contains {pilot_cases} scenarios and "
         f"{sum(pilot_turns.values())} turns, or {sum(pilot_turns.values()) / turns:.1%} of the bank. "
-        "The [leaderboard](leaderboard.md) shows the recorded common-context demo pilots. "
-        f"Each reported pilot used {pilot_turns['common-context']} turns "
+        f"The common-context pilot used {pilot_turns['common-context']} turns "
         f"({pilot_turns['common-context'] / turns:.1%} of the bank) across {tracks['common-context']} scenarios.",
         "",
         "| Pilot track | Scenarios | User turns |",

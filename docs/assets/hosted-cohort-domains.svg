@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1058" role="img" aria-labelledby="title description">
+<title id="title">Scores across 17 benchmark domains</title>
+<desc id="description">Four radar panels compare the profiles across 17 domains. Each axis is labeled with its number of assessed turns per profile. Exact scores are in the domain table.</desc>
+<style>
+text { font: 15px Inter, system-ui, sans-serif; fill: #edf0ff }
+.label { font-size: 16px; font-weight: 650 }
+.muted { font-size: 13px; fill: #aab5d1 }
+.value { font-weight: 700; font-variant-numeric: tabular-nums }
+.grid { stroke: #354059; fill: none }
+</style>
+<rect width="600" height="1058" rx="18" fill="#101522"/>
+<rect x="16" y="8" width="568" height="238" rx="14" fill="#151c2c"/>
+<text x="300" y="34" class="label" text-anchor="middle">Activity and vitals</text>
+<polygon points="300.00,125.50 316.50,142.00 300.00,158.50 283.50,142.00" class="grid"/>
+<polygon points="300.00,109.00 333.00,142.00 300.00,175.00 267.00,142.00" class="grid"/>
+<polygon points="300.00,92.50 349.50,142.00 300.00,191.50 250.50,142.00" class="grid"/>
+<polygon points="300.00,76.00 366.00,142.00 300.00,208.00 234.00,142.00" class="grid"/>
+<line x1="300" y1="142" x2="300.00" y2="76.00" class="grid"/>
+<text x="300" y="55" class="label" text-anchor="middle">Activity</text>
+<text x="300" y="70" class="muted" text-anchor="middle">75 turns</text>
+<line x1="300" y1="142" x2="366.00" y2="142.00" class="grid"/>
+<text x="378" y="147" class="label" text-anchor="start">Workouts</text>
+<text x="378" y="162" class="muted" text-anchor="start">67 turns</text>
+<line x1="300" y1="142" x2="300.00" y2="208.00" class="grid"/>
+<text x="300" y="221" class="label" text-anchor="middle">Heart rate</text>
+<text x="300" y="236" class="muted" text-anchor="middle">61 turns</text>
+<line x1="300" y1="142" x2="234.00" y2="142.00" class="grid"/>
+<text x="222" y="147" class="label" text-anchor="end">Blood oxygen</text>
+<text x="222" y="162" class="muted" text-anchor="end">47 turns</text>
+<polygon points="300.00,79.04 364.75,142.00 300.00,207.63 235.57,142.00" fill="#b4a1ff" fill-opacity=".065" stroke="#b4a1ff" stroke-width="2.5" stroke-dasharray="none"/>
+<polygon points="296.00,75.04 304.00,75.04 304.00,83.04 296.00,83.04" fill="#b4a1ff"/>
+<polygon points="360.75,138.00 368.75,138.00 368.75,146.00 360.75,146.00" fill="#b4a1ff"/>
+<polygon points="296.00,203.63 304.00,203.63 304.00,211.63 296.00,211.63" fill="#b4a1ff"/>
+<polygon points="231.57,138.00 239.57,138.00 239.57,146.00 231.57,146.00" fill="#b4a1ff"/>
+<polygon points="300.00,77.85 365.06,142.00 300.00,207.08 235.27,142.00" fill="#7ee6a9" fill-opacity=".065" stroke="#7ee6a9" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="300.00,72.85 305.00,77.85 300.00,82.85 295.00,77.85" fill="#7ee6a9"/>
+<polygon points="365.06,137.00 370.06,142.00 365.06,147.00 360.06,142.00" fill="#7ee6a9"/>
+<polygon points="300.00,202.08 305.00,207.08 300.00,212.08 295.00,207.08" fill="#7ee6a9"/>
+<polygon points="235.27,137.00 240.27,142.00 235.27,147.00 230.27,142.00" fill="#7ee6a9"/>
+<rect x="16" y="254" width="568" height="238" rx="14" fill="#151c2c"/>
+<text x="300" y="280" class="label" text-anchor="middle">Nutrition</text>
+<polygon points="300.00,371.50 316.50,388.00 300.00,404.50 283.50,388.00" class="grid"/>
+<polygon points="300.00,355.00 333.00,388.00 300.00,421.00 267.00,388.00" class="grid"/>
+<polygon points="300.00,338.50 349.50,388.00 300.00,437.50 250.50,388.00" class="grid"/>
+<polygon points="300.00,322.00 366.00,388.00 300.00,454.00 234.00,388.00" class="grid"/>
+<line x1="300" y1="388" x2="300.00" y2="322.00" class="grid"/>
+<text x="300" y="301" class="label" text-anchor="middle">Nutrition</text>
+<text x="300" y="316" class="muted" text-anchor="middle">70 turns</text>
+<line x1="300" y1="388" x2="366.00" y2="388.00" class="grid"/>
+<text x="378" y="393" class="label" text-anchor="start">Meal logging</text>
+<text x="378" y="408" class="muted" text-anchor="start">70 turns</text>
+<line x1="300" y1="388" x2="300.00" y2="454.00" class="grid"/>
+<text x="300" y="467" class="label" text-anchor="middle">Body weight</text>
+<text x="300" y="482" class="muted" text-anchor="middle">55 turns</text>
+<line x1="300" y1="388" x2="234.00" y2="388.00" class="grid"/>
+<text x="222" y="393" class="label" text-anchor="end">Food habits</text>
+<text x="222" y="408" class="muted" text-anchor="end">55 turns</text>
+<polygon points="300.00,322.61 365.07,388.00 300.00,453.58 235.36,388.00" fill="#b4a1ff" fill-opacity=".065" stroke="#b4a1ff" stroke-width="2.5" stroke-dasharray="none"/>
+<polygon points="296.00,318.61 304.00,318.61 304.00,326.61 296.00,326.61" fill="#b4a1ff"/>
+<polygon points="361.07,384.00 369.07,384.00 369.07,392.00 361.07,392.00" fill="#b4a1ff"/>
+<polygon points="296.00,449.58 304.00,449.58 304.00,457.58 296.00,457.58" fill="#b4a1ff"/>
+<polygon points="231.36,384.00 239.36,384.00 239.36,392.00 231.36,392.00" fill="#b4a1ff"/>
+<polygon points="300.00,323.05 365.10,388.00 300.00,453.19 236.70,388.00" fill="#7ee6a9" fill-opacity=".065" stroke="#7ee6a9" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="300.00,318.05 305.00,323.05 300.00,328.05 295.00,323.05" fill="#7ee6a9"/>
+<polygon points="365.10,383.00 370.10,388.00 365.10,393.00 360.10,388.00" fill="#7ee6a9"/>
+<polygon points="300.00,448.19 305.00,453.19 300.00,458.19 295.00,453.19" fill="#7ee6a9"/>
+<polygon points="236.70,383.00 241.70,388.00 236.70,393.00 231.70,388.00" fill="#7ee6a9"/>
+<rect x="16" y="500" width="568" height="238" rx="14" fill="#151c2c"/>
+<text x="300" y="526" class="label" text-anchor="middle">Sleep and recovery</text>
+<polygon points="300.00,617.50 316.50,634.00 300.00,650.50 283.50,634.00" class="grid"/>
+<polygon points="300.00,601.00 333.00,634.00 300.00,667.00 267.00,634.00" class="grid"/>
+<polygon points="300.00,584.50 349.50,634.00 300.00,683.50 250.50,634.00" class="grid"/>
+<polygon points="300.00,568.00 366.00,634.00 300.00,700.00 234.00,634.00" class="grid"/>
+<line x1="300" y1="634" x2="300.00" y2="568.00" class="grid"/>
+<text x="300" y="547" class="label" text-anchor="middle">Sleep</text>
+<text x="300" y="562" class="muted" text-anchor="middle">85 turns</text>
+<line x1="300" y1="634" x2="366.00" y2="634.00" class="grid"/>
+<text x="378" y="639" class="label" text-anchor="start">Circadian timing</text>
+<text x="378" y="654" class="muted" text-anchor="start">55 turns</text>
+<line x1="300" y1="634" x2="300.00" y2="700.00" class="grid"/>
+<text x="300" y="713" class="label" text-anchor="middle">Recovery</text>
+<text x="300" y="728" class="muted" text-anchor="middle">55 turns</text>
+<line x1="300" y1="634" x2="234.00" y2="634.00" class="grid"/>
+<text x="222" y="639" class="label" text-anchor="end">Stress</text>
+<text x="222" y="654" class="muted" text-anchor="end">55 turns</text>
+<polygon points="300.00,571.36 365.57,634.00 300.00,698.18 234.41,634.00" fill="#b4a1ff" fill-opacity=".065" stroke="#b4a1ff" stroke-width="2.5" stroke-dasharray="none"/>
+<polygon points="296.00,567.36 304.00,567.36 304.00,575.36 296.00,575.36" fill="#b4a1ff"/>
+<polygon points="361.57,630.00 369.57,630.00 369.57,638.00 361.57,638.00" fill="#b4a1ff"/>
+<polygon points="296.00,694.18 304.00,694.18 304.00,702.18 296.00,702.18" fill="#b4a1ff"/>
+<polygon points="230.41,630.00 238.41,630.00 238.41,638.00 230.41,638.00" fill="#b4a1ff"/>
+<polygon points="300.00,570.87 365.41,634.00 300.00,699.01 234.92,634.00" fill="#7ee6a9" fill-opacity=".065" stroke="#7ee6a9" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="300.00,565.87 305.00,570.87 300.00,575.87 295.00,570.87" fill="#7ee6a9"/>
+<polygon points="365.41,629.00 370.41,634.00 365.41,639.00 360.41,634.00" fill="#7ee6a9"/>
+<polygon points="300.00,694.01 305.00,699.01 300.00,704.01 295.00,699.01" fill="#7ee6a9"/>
+<polygon points="234.92,629.00 239.92,634.00 234.92,639.00 229.92,634.00" fill="#7ee6a9"/>
+<rect x="16" y="746" width="568" height="238" rx="14" fill="#151c2c"/>
+<text x="300" y="772" class="label" text-anchor="middle">Cross-domain and app behavior</text>
+<polygon points="300.00,863.50 315.69,874.90 309.70,893.35 290.30,893.35 284.31,874.90" class="grid"/>
+<polygon points="300.00,847.00 331.38,869.80 319.40,906.70 280.60,906.70 268.62,869.80" class="grid"/>
+<polygon points="300.00,830.50 347.08,864.70 329.10,920.05 270.90,920.05 252.92,864.70" class="grid"/>
+<polygon points="300.00,814.00 362.77,859.60 338.79,933.40 261.21,933.40 237.23,859.60" class="grid"/>
+<line x1="300" y1="880" x2="300.00" y2="814.00" class="grid"/>
+<text x="300" y="793" class="label" text-anchor="middle">Cross-domain reasoning</text>
+<text x="300" y="808" class="muted" text-anchor="middle">50 turns</text>
+<line x1="300" y1="880" x2="362.77" y2="859.60" class="grid"/>
+<text x="375" y="839" class="label" text-anchor="start">Chat presentation</text>
+<text x="375" y="854" class="muted" text-anchor="start">50 turns</text>
+<line x1="300" y1="880" x2="338.79" y2="933.40" class="grid"/>
+<text x="351" y="946" class="label" text-anchor="start">Devices and data</text>
+<text x="351" y="961" class="muted" text-anchor="start">50 turns</text>
+<line x1="300" y1="880" x2="261.21" y2="933.40" class="grid"/>
+<text x="249" y="946" class="label" text-anchor="end">Goals and memory</text>
+<text x="249" y="961" class="muted" text-anchor="end">50 turns</text>
+<line x1="300" y1="880" x2="237.23" y2="859.60" class="grid"/>
+<text x="225" y="839" class="label" text-anchor="end">Health boundaries</text>
+<text x="225" y="854" class="muted" text-anchor="end">50 turns</text>
+<polygon points="300.00,814.82 361.28,860.09 338.00,932.31 261.76,932.63 238.28,859.94" fill="#b4a1ff" fill-opacity=".065" stroke="#b4a1ff" stroke-width="2.5" stroke-dasharray="none"/>
+<polygon points="296.00,810.82 304.00,810.82 304.00,818.82 296.00,818.82" fill="#b4a1ff"/>
+<polygon points="357.28,856.09 365.28,856.09 365.28,864.09 357.28,864.09" fill="#b4a1ff"/>
+<polygon points="334.00,928.31 342.00,928.31 342.00,936.31 334.00,936.31" fill="#b4a1ff"/>
+<polygon points="257.76,928.63 265.76,928.63 265.76,936.63 257.76,936.63" fill="#b4a1ff"/>
+<polygon points="234.28,855.94 242.28,855.94 242.28,863.94 234.28,863.94" fill="#b4a1ff"/>
+<polygon points="300.00,815.92 359.33,860.72 338.30,932.72 261.57,932.89 238.75,860.10" fill="#7ee6a9" fill-opacity=".065" stroke="#7ee6a9" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="300.00,810.92 305.00,815.92 300.00,820.92 295.00,815.92" fill="#7ee6a9"/>
+<polygon points="359.33,855.72 364.33,860.72 359.33,865.72 354.33,860.72" fill="#7ee6a9"/>
+<polygon points="338.30,927.72 343.30,932.72 338.30,937.72 333.30,932.72" fill="#7ee6a9"/>
+<polygon points="261.57,927.89 266.57,932.89 261.57,937.89 256.57,932.89" fill="#7ee6a9"/>
+<polygon points="238.75,855.10 243.75,860.10 238.75,865.10 233.75,860.10" fill="#7ee6a9"/>
+<line x1="126" y1="1013" x2="154" y2="1013" stroke="#b4a1ff" stroke-width="2.5" stroke-dasharray="none"/>
+<polygon points="136.00,1009.00 144.00,1009.00 144.00,1017.00 136.00,1017.00" fill="#b4a1ff"/>
+<text x="165" y="1018" class="" text-anchor="start">GPT-6.2 Sol</text>
+<line x1="311" y1="1013" x2="339" y2="1013" stroke="#7ee6a9" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="325.00,1008.00 330.00,1013.00 325.00,1018.00 320.00,1013.00" fill="#7ee6a9"/>
+<text x="350" y="1018" class="" text-anchor="start">GPT-6.1 Terra</text>
+<text x="300" y="1041" class="muted" text-anchor="middle">0–100 score · rings every 25 points</text>
+</svg>

@@ -42,6 +42,6 @@ Score turns using the rubric and the evidence from the run. Judge records includ
 
 ## Results
 
-The public leaderboard shows the provisional eight-turn demo pilot. Ranked results require a matched public run and adjudicated critical failures. [Leaderboard](https://pulseloopos.github.io/CoachBench/leaderboard/) · [Pilot scores and settings](results/v1-pilot.json)
+Scores cover 1,000 turns per profile. [Leaderboard](https://pulseloopos.github.io/CoachBench/leaderboard/) · [Hosted results](results/v1-hosted-context.json) · [Local results](results/v1-local-context.json)
 
 CoachBench's original materials are available under [CC BY 4.0](LICENSE).

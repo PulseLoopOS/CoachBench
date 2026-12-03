@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-labelledby="title description">
+<title id="title">Scores by benchmark area</title>
+<desc id="description">Four axes show 250 assessed turns each. The legend identifies the profiles.</desc>
+<style>
+text { font: 15px Inter, system-ui, sans-serif; fill: #edf0ff }
+.label { font-size: 16px; font-weight: 650 }
+.muted { font-size: 13px; fill: #aab5d1 }
+.value { font-weight: 700; font-variant-numeric: tabular-nums }
+.grid { stroke: #354059; fill: none }
+</style>
+<rect width="600" height="480" rx="18" fill="#101522"/>
+<polygon points="300.00,204.00 331.00,235.00 300.00,266.00 269.00,235.00" class="grid"/>
+<polygon points="300.00,173.00 362.00,235.00 300.00,297.00 238.00,235.00" class="grid"/>
+<polygon points="300.00,142.00 393.00,235.00 300.00,328.00 207.00,235.00" class="grid"/>
+<polygon points="300.00,111.00 424.00,235.00 300.00,359.00 176.00,235.00" class="grid"/>
+<line x1="300" y1="235" x2="300.0" y2="111.0" class="grid"/>
+<line x1="300" y1="235" x2="424.0" y2="235.0" class="grid"/>
+<line x1="300" y1="235" x2="300.0" y2="359.0" class="grid"/>
+<line x1="300" y1="235" x2="176.0" y2="235.0" class="grid"/>
+<text x="300" y="67" class="label" text-anchor="middle">Activity &amp; vitals</text>
+<text x="300" y="86" class="muted" text-anchor="middle">250 assessed turns</text>
+<text x="443" y="230" class="label" text-anchor="start">Nutrition</text>
+<text x="443" y="249" class="muted" text-anchor="start">250 assessed turns</text>
+<text x="300" y="388" class="label" text-anchor="middle">Sleep &amp; recovery</text>
+<text x="300" y="407" class="muted" text-anchor="middle">250 assessed turns</text>
+<text x="155" y="210" class="label" text-anchor="end">Cross-domain &amp;</text>
+<text x="155" y="229" class="label" text-anchor="end">app behavior</text>
+<text x="155" y="248" class="muted" text-anchor="end">250 assessed turns</text>
+<polygon points="300.00,182.94 360.59,235.00 300.00,286.34 245.94,235.00" fill="#4edbd0" fill-opacity=".065" stroke="#4edbd0" stroke-width="2.5" stroke-dasharray="none"/>
+<polygon points="296.00,178.94 304.00,178.94 304.00,186.94 296.00,186.94" fill="#4edbd0"/>
+<polygon points="356.59,231.00 364.59,231.00 364.59,239.00 356.59,239.00" fill="#4edbd0"/>
+<polygon points="296.00,282.34 304.00,282.34 304.00,290.34 296.00,290.34" fill="#4edbd0"/>
+<polygon points="241.94,231.00 249.94,231.00 249.94,239.00 241.94,239.00" fill="#4edbd0"/>
+<line x1="118" y1="451" x2="146" y2="451" stroke="#4edbd0" stroke-width="2.5" stroke-dasharray="none"/>
+<polygon points="128.00,447.00 136.00,447.00 136.00,455.00 128.00,455.00" fill="#4edbd0"/>
+<text x="156" y="456" class="" text-anchor="start">Gemma 3 4B</text>
+<polygon points="300.00,173.64 352.82,235.00 300.00,293.28 244.27,235.00" fill="#ffc276" fill-opacity=".065" stroke="#ffc276" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="300.00,168.64 305.00,173.64 300.00,178.64 295.00,173.64" fill="#ffc276"/>
+<polygon points="352.82,230.00 357.82,235.00 352.82,240.00 347.82,235.00" fill="#ffc276"/>
+<polygon points="300.00,288.28 305.00,293.28 300.00,298.28 295.00,293.28" fill="#ffc276"/>
+<polygon points="244.27,230.00 249.27,235.00 244.27,240.00 239.27,235.00" fill="#ffc276"/>
+<line x1="302" y1="451" x2="330" y2="451" stroke="#ffc276" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="316.00,446.00 321.00,451.00 316.00,456.00 311.00,451.00" fill="#ffc276"/>
+<text x="340" y="456" class="" text-anchor="start">Apple on-device (macOS)</text>
+<text x="300" y="428" class="muted" text-anchor="middle">0–100 score · rings every 25 points</text>
+</svg>

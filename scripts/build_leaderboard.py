@@ -1,39 +1,40 @@
-"""Validate the public pilot and generate its MkDocs page and figures."""
+"""Validate the recorded benchmark results and generate the score pages and figures."""
 
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 from html import escape
-from math import isclose
+from math import cos, isclose, sin, tau
 from pathlib import Path
 from statistics import mean
 
-from validate import BANKS, DATA, read_json, require, validate_bank, validate_pilot
+from build_coverage import BANK_NAMES, DOMAINS, load_coverage
+from validate import BANKS, DATA, VERSION, read_json, require, validate_bank, validate_pilot
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results/v1-pilot.json"
-GROUPS = {
-    "activity_vitals": "Activity & vitals",
-    "nutrition": "Nutrition",
-    "sleep_recovery": "Sleep & recovery",
-    "whole_person": "App behavior",
+PILOT_PROFILES = {"gpt-6.2-sol", "gemma3-4b", "apple-on-device-macos"}
+COHORTS = {
+    "hosted": ("Hosted", (
+        ("gpt-6.2-sol", "gpt-6.2-sol", "GPT-6.2 Sol", "#b4a1ff"),
+        ("gpt-6.1-terra", "gpt-6.1-terra", "GPT-6.1 Terra", "#7ee6a9"),
+    )),
+    "local": ("Local", (
+        ("gemma", "gemma3:4b", "Gemma 3 4B", "#4edbd0"),
+        ("apple", "apple-on-device", "Apple on-device (macOS)", "#ffc276"),
+    )),
 }
-STYLES = {
-    "gpt-6.2-sol": ("#b4a1ff", "", "circle"),
-    "gemma3-4b": ("#4edbd0", "10 5", "square"),
-    "apple-on-device-macos": ("#ffc276", "3 5", "diamond"),
-}
-FIGURE_CSS = """
-text { font-family: Inter, system-ui, sans-serif; fill: #edf0ff }
-.muted { fill: #aab5d1 }
-.label { font-size: 17px; font-weight: 650 }
-.detail { font-size: 14px }
-.value { font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums }
+MEAN = "mean_before_critical_0_to_100"
+TURN_TYPES = {"first_turn": ("First turns", 600), "follow_up": ("Follow-ups", 400)}
+SVG_CSS = """
+text { font: 15px Inter, system-ui, sans-serif; fill: #edf0ff }
+.label { font-size: 16px; font-weight: 650 }
+.muted { font-size: 13px; fill: #aab5d1 }
+.value { font-weight: 700; font-variant-numeric: tabular-nums }
 .grid { stroke: #354059; fill: none }
 """
 
 
-def validate_results(data):
+def validate_pilot_results(data):
     prompts = {}
     bank = {
         name: validate_bank(name, read_json(DATA / f"{name}.json"), prompts)
@@ -68,7 +69,7 @@ def validate_results(data):
     weights = data["scoring"]["dimension_weights"]
     require(sum(weights.values()) == 100 and all(w > 0 for w in weights.values()), "invalid rubric weights")
     profiles = data["profiles"]
-    require(len(profiles) == len(STYLES) and {p["id"] for p in profiles} == set(STYLES), "unexpected pilot profiles")
+    require(len(profiles) == len(PILOT_PROFILES) and {p["id"] for p in profiles} == PILOT_PROFILES, "unexpected pilot profiles")
     for profile in profiles:
         rows = profile["turns"]
         counts = Counter((row["case_id"], row["turn"]) for row in rows)
@@ -97,200 +98,245 @@ def calculate_score(row, weights):
     return 100 * earned / sum(weights[key] for key in applicable)
 
 
-def bank_scores(data):
-    cases = {case["case_id"]: case["bank"] for case in data["cohort"]["cases"]}
-    scores = {}
-    for profile in data["profiles"]:
-        groups = defaultdict(list)
-        for row in profile["turns"]:
-            groups[cases[row["case_id"]]].append(row["score"])
-        scores[profile["id"]] = {bank: mean(groups[bank]) for bank in GROUPS}
-    return scores
+def svg(width, height, title, description, body):
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
+        'aria-labelledby="title description">',
+        f'<title id="title">{escape(title)}</title>',
+        f'<desc id="description">{escape(description)}</desc>',
+        f"<style>{SVG_CSS}</style>",
+        f'<rect width="{width}" height="{height}" rx="18" fill="#101522"/>',
+        *body,
+        "</svg>",
+        "",
+    ])
 
 
-def position_scores(profile):
-    return tuple(
-        mean(row["score"] for row in profile["turns"] if (row["turn"] == 1) == first)
-        for first in (True, False)
+def text(x, y, content, style="", anchor="start"):
+    return f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}">{escape(content)}</text>'
+
+
+def polygon(points, attributes):
+    pairs = " ".join(f"{x:.2f},{y:.2f}" for x, y in points)
+    return f'<polygon points="{pairs}" {attributes}/>'
+
+
+def marker(x, y, color, solid):
+    offsets = ((-4, -4), (4, -4), (4, 4), (-4, 4)) if solid else ((0, -5), (5, 0), (0, 5), (-5, 0))
+    return polygon(((x + dx, y + dy) for dx, dy in offsets), f'fill="{color}"')
+
+
+def radar(profiles):
+    cx, cy, radius = 300, 235, 124
+    axes = ((0, -1), (1, 0), (0, 1), (-1, 0))
+
+    def point(axis, value):
+        x, y = axis
+        return cx + x * radius * value / 100, cy + y * radius * value / 100
+
+    body = [polygon((point(axis, tick) for axis in axes), 'class="grid"') for tick in (25, 50, 75, 100)]
+    for axis in axes:
+        x, y = point(axis, 100)
+        body.append(f'<line x1="{cx}" y1="{cy}" x2="{x}" y2="{y}" class="grid"/>')
+
+    directions = (
+        (300, 67, "middle", ("Activity & vitals",)),
+        (443, 230, "start", ("Nutrition",)),
+        (300, 388, "middle", ("Sleep & recovery",)),
+        (155, 210, "end", ("Cross-domain &", "app behavior")),
     )
+    for x, y, anchor, lines in directions:
+        for index, line in enumerate(lines):
+            body.append(text(x, y + 19 * index, line, "label", anchor))
+        body.append(text(x, y + 19 * len(lines), "250 assessed turns", "muted", anchor))
 
-
-def svg(width, height, title, description, content):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title detail">
-<title id="title">{escape(title)}</title>
-<desc id="detail">{escape(description)}</desc>
-<style>{FIGURE_CSS}</style>
-<rect width="{width}" height="{height}" rx="18" fill="#101522"/>
-{chr(10).join(content)}
-</svg>
-'''
-
-
-def label(x, y, value, style="label", anchor="start"):
-    return f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}">{escape(str(value))}</text>'
-
-
-def symbol(x, y, style, radius=4.5):
-    color, _, shape = style
-    if shape == "circle":
-        return f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius}" fill="{color}"/>'
-    offsets = (
-        [(-radius, -radius), (radius, -radius), (radius, radius), (-radius, radius)]
-        if shape == "square" else [(0, -radius), (radius, 0), (0, radius), (-radius, 0)]
-    )
-    return f'<polygon points="{point_string([(x + dx, y + dy) for dx, dy in offsets])}" fill="{color}"/>'
-
-
-def point_string(points):
-    return " ".join(f"{x:.2f},{y:.2f}" for x, y in points)
-
-
-def radar(data):
-    profiles = data["profiles"]
-    scores = bank_scores(data)
-    counts = Counter()
-    for case in data["cohort"]["cases"]:
-        counts[case["bank"]] += case["turn_count"]
-    directions = [(0, -1), (1, 0), (0, 1), (-1, 0)]
-    center_x, center_y, radius = 290, 226, 125
-
-    def point(direction, value):
-        x, y = direction
-        return center_x + x * radius * value / 100, center_y + y * radius * value / 100
-
-    content = []
-    for value in (25, 50, 75, 100):
-        content.append(f'<polygon points="{point_string([point(d, value) for d in directions])}" class="grid"/>')
-    for direction in directions:
-        x, y = point(direction, 100)
-        content.append(f'<line x1="{center_x}" y1="{center_y}" x2="{x}" y2="{y}" class="grid"/>')
-    positions = [(290, 60, "middle"), (434, 219, "start"), (290, 384, "middle"), (146, 219, "end")]
-    for bank, (x, y, anchor) in zip(GROUPS, positions):
-        content.append(label(x, y, GROUPS[bank], anchor=anchor))
-        content.append(label(x, y + 20, f"n = {counts[bank]}", "detail muted", anchor))
-    for profile in profiles:
-        profile_id = profile["id"]
-        style = STYLES[profile_id]
-        color, dash, _ = style
-        points = [point(direction, scores[profile_id][bank]) for direction, bank in zip(directions, GROUPS)]
-        content.append(
-            f'<polygon points="{point_string(points)}" fill="{color}" fill-opacity="0.055" '
-            f'stroke="{color}" stroke-width="2.5" stroke-dasharray="{dash or "none"}"/>'
-        )
-        content.extend(symbol(x, y, style) for x, y in points)
-    content.append(label(290, 421, "Score 0–100 · rings every 25 points", "detail muted", "middle"))
     for index, profile in enumerate(profiles):
-        y = 445 + index * 24
-        style = STYLES[profile["id"]]
-        color, dash, _ = style
-        content.append(f'<line x1="154" x2="187" y1="{y}" y2="{y}" stroke="{color}" stroke-width="2.5" '
-                       f'stroke-dasharray="{dash or "none"}"/>')
-        content.append(symbol(170, y, style))
-        content.append(label(198, y + 5, profile["label"], "detail"))
-    return svg(580, 515, "Pilot scores by benchmark area",
-               "A radar chart compares the historical pilot scores across four areas. "
-               "Each axis shows its sample size. Exact values are in the table below.", content)
+        name, color = profile["label"], profile["color"]
+        solid = index == 0
+        dash = "none" if solid else "5 4"
+        attributes = f'stroke="{color}" stroke-width="2.5" stroke-dasharray="{dash}"'
+        points = [point(axis, profile["banks"][key][MEAN]) for axis, key in zip(axes, BANK_NAMES)]
+        body.append(polygon(points, f'fill="{color}" fill-opacity=".065" {attributes}'))
+        body.extend(marker(x, y, color, solid) for x, y in points)
+        x = 118 + 184 * index
+        body.append(f'<line x1="{x}" y1="451" x2="{x + 28}" y2="451" {attributes}/>')
+        body.append(marker(x + 14, 451, color, solid))
+        body.append(text(x + 38, 456, name))
+    body.append(text(300, 428, "0–100 score · rings every 25 points", "muted", "middle"))
+    return svg(600, 480, "Scores by benchmark area",
+               "Four axes show 250 assessed turns each. The legend identifies the profiles.", body)
 
 
-def follow_up_chart(data):
-    color_by_stage = ("#b4a1ff", "#4edbd0")
-    content = []
-    x, width = 36, 480
-    for index, profile in enumerate(data["profiles"]):
-        y = 38 + index * 88
-        content.append(label(x, y, profile["label"]))
-        for row, (score, color) in enumerate(zip(position_scores(profile), color_by_stage)):
-            top = y + 12 + row * 22
-            content.append(f'<rect x="{x}" y="{top}" width="{width}" height="11" rx="5" fill="#253047"/>')
-            content.append(f'<rect x="{x}" y="{top}" width="{width * score / 100:.2f}" height="11" rx="5" fill="{color}"/>')
-            content.append(label(536, top + 11, f"{score:.1f}", "value", "start"))
-    content.append('<rect x="36" y="306" width="18" height="10" rx="4" fill="#b4a1ff"/>')
-    content.append(label(61, 315, "First turns (n = 6)", "detail"))
-    content.append('<rect x="248" y="306" width="18" height="10" rx="4" fill="#4edbd0"/>')
-    content.append(label(273, 315, "Follow-ups (n = 2)", "detail"))
-    return svg(590, 341, "Pilot first-turn and follow-up scores",
-               "Each model has two bars on a 0–100 scale: six first turns and two follow-ups. "
-               "Both follow-ups belong to one three-turn safety scenario.", content)
+def follow_ups(profiles):
+    left, width = 186, 332
+    body = []
+    for tick in range(0, 101, 25):
+        x = left + width * tick / 100
+        for start in (55, 178):
+            body.append(f'<line x1="{x}" y1="{start}" x2="{x}" y2="{start + 82}" class="grid"/>')
+        body.append(text(x, 289, str(tick), "muted", "middle"))
+    for stage, (key, (stage_title, count)) in enumerate(TURN_TYPES.items()):
+        top = 39 + 123 * stage
+        body.append(text(27, top, f"{stage_title} · {count} assessed turns", "label"))
+        for index, profile in enumerate(profiles):
+            name, color = profile["label"], profile["color"]
+            y = top + 26 + 37 * index
+            score = profile["turn_types"][key][MEAN]
+            body.append(text(27, y + 16, name))
+            body.append(f'<rect x="{left}" y="{y}" width="{width}" height="20" rx="5" fill="#253047"/>')
+            body.append(f'<rect x="{left}" y="{y}" width="{width * score / 100:.2f}" height="20" rx="5" fill="{color}"/>')
+            body.append(text(left + width + 13, y + 16, f"{score:.2f}", "value"))
+    return svg(600, 310, "First-turn and follow-up scores",
+               "Each profile has scores for 600 first turns and 400 follow-ups. Follow-ups use each profile’s own "
+               "earlier replies. Exact scores are in the table.", body)
 
 
-def leaderboard(data):
-    cohort = data["cohort"]
-    total = cohort["turn_count"]
-    bank_size = cohort["full_bank_turns"]
-    profiles = data["profiles"]
-    scores = bank_scores(data)
-    counts = Counter()
-    for case in cohort["cases"]:
-        counts[case["bank"]] += case["turn_count"]
-    lines = [
+def domain_radar_panel(profiles, bank, bank_title, domains, top):
+    center_x, center_y, radius = 300, top + 134, 66
+    axes = [(sin(tau * index / len(domains)), -cos(tau * index / len(domains)))
+            for index in range(len(domains))]
+
+    def point(axis, score):
+        x, y = axis
+        return center_x + radius * x * score / 100, center_y + radius * y * score / 100
+
+    body = [text(center_x, top + 26, bank_title, "label", "middle")]
+    body.extend(polygon((point(axis, tick) for axis in axes), 'class="grid"') for tick in (25, 50, 75, 100))
+    for axis, (domain_title, count) in zip(axes, domains.values()):
+        x, y = point(axis, 100)
+        body.append(f'<line x1="{center_x}" y1="{center_y}" x2="{x:.2f}" y2="{y:.2f}" class="grid"/>')
+        horizontal, vertical = axis
+        anchor = "middle"
+        if abs(horizontal) > .1:
+            anchor = "start" if horizontal > 0 else "end"
+            x += 12 * (1 if horizontal > 0 else -1)
+        if vertical < -.2:
+            y -= 21
+        else:
+            y += 13 if vertical > .8 else 5
+        body.append(text(round(x), round(y), domain_title, "label", anchor))
+        body.append(text(round(x), round(y + 15), f"{count} turns", "muted", anchor))
+    for index, profile in enumerate(profiles):
+        color = profile["color"]
+        solid = index == 0
+        dash = "none" if solid else "5 4"
+        points = [point(axis, profile["domains"][f"{bank}/{domain}"][MEAN])
+                  for axis, domain in zip(axes, domains)]
+        body.append(polygon(points, f'fill="{color}" fill-opacity=".065" stroke="{color}" '
+                             f'stroke-width="2.5" stroke-dasharray="{dash}"'))
+        body.extend(marker(x, y, color, solid) for x, y in points)
+    return body
+
+
+def domain_radars(profiles, groups):
+    body = []
+    for index, (bank, domains) in enumerate(groups.items()):
+        top = index * 246 + 8
+        body.append(f'<rect x="16" y="{top}" width="568" height="238" rx="14" fill="#151c2c"/>')
+        body.extend(domain_radar_panel(profiles, bank, BANK_NAMES[bank], domains, top))
+    for index, profile in enumerate(profiles):
+        name, color = profile["label"], profile["color"]
+        x = 126 + index * 185
+        dash = "none" if index == 0 else "5 4"
+        body.append(f'<line x1="{x}" y1="1013" x2="{x + 28}" y2="1013" stroke="{color}" '
+                    f'stroke-width="2.5" stroke-dasharray="{dash}"/>')
+        body.append(marker(x + 14, 1013, color, index == 0))
+        body.append(text(x + 39, 1018, name))
+    body.append(text(300, 1041, "0–100 score · rings every 25 points", "muted", "middle"))
+    return svg(600, 1058, "Scores across 17 benchmark domains",
+               "Four radar panels compare the profiles across 17 domains. Each axis is labeled with its number "
+               "of assessed turns per profile. Exact scores are in the domain table.", body)
+
+
+def load_cohort(result, entries, total, groups):
+    data = read_json(result)
+    require(data["bank_version"] == VERSION, f"{result.name}: bank version mismatch")
+    captures = data["capture"]["profiles"]
+    profiles = data["judge"]["profiles"]
+    require(len(profiles) == len(entries), f"{result.name}: unexpected profile count")
+    require(set(captures) == {entry[0] for entry in entries}, f"{result.name}: unexpected capture profiles")
+
+    output = []
+    for index, (capture_id, model, name, color) in enumerate(entries, 1):
+        profile = profiles[f"profile-{index}"]
+        require(profile["model"] == model, f"{name}: unexpected model")
+        capture = captures[capture_id]
+        overall = profile["overall"]
+        require(overall["assessed_turns"] == capture["turns"] == total["turns"], f"{name}: incomplete turns")
+        require(profile["scenarios"]["assessed"] == capture["complete_scenarios"] == total["scenarios"],
+                f"{name}: incomplete scenarios")
+        require(capture["follow_ups"] == total["followups"], f"{name}: incomplete follow-ups")
+        require(overall["response_errors"] == capture["errors"], f"{name}: mismatched response failures")
+        require(overall["secondary_reviewed_turns"] == capture["success"] == capture["turns"] - capture["errors"],
+                f"{name}: incomplete second reviews")
+        require(profile["banks"].keys() == groups.keys(), f"{name}: missing or unexpected banks")
+        expected_domains = {f"{bank}/{domain}" for bank, domains in groups.items() for domain in domains}
+        require(set(profile["domains"]) == expected_domains, f"{name}: missing or unexpected domains")
+        require(profile["turn_types"].keys() == TURN_TYPES.keys(), f"{name}: missing or unexpected turn types")
+        sections = [
+            (overall, total["turns"]),
+            *((profile["banks"][bank], sum(count for _, count in domains.values()))
+              for bank, domains in groups.items()),
+            *((profile["domains"][f"{bank}/{domain}"], count)
+              for bank, domains in groups.items() for domain, (_, count) in domains.items()),
+            *((profile["turn_types"][kind], count) for kind, (_, count) in TURN_TYPES.items()),
+        ]
+        for section, count in sections:
+            require(section["assessed_turns"] == count, f"{name}: incorrect section size")
+            require(type(section[MEAN]) in (int, float) and 0 <= section[MEAN] <= 100,
+                    f"{name}: invalid score")
+        for dimension in ("banks", "domains", "turn_types"):
+            score_sum = sum(row[MEAN] * row["assessed_turns"] for row in profile[dimension].values())
+            require(isclose(overall[MEAN], score_sum / total["turns"], abs_tol=1e-8),
+                    f"{name}: {dimension} scores do not match overall score")
+        output.append({**profile, "label": name, "color": color, "capture": capture})
+    return output
+
+
+def leaderboard(cohorts, total):
+    profiles = sorted((profile for group in cohorts.values() for profile in group),
+                      key=lambda profile: -profile["overall"][MEAN])
+    return "\n".join([
         "# Leaderboard", "",
-        "## Public demo pilot", "",
-        f"Each profile attempted **{total} of {bank_size:,} prompts ({total / bank_size:.1%})** across "
-        f"**{len(cohort['cases'])} scenarios** on PulseLoop’s synthetic demo fixture. The three profiles "
-        f"produced {len(profiles) * total} evaluated turns. The broader pilot selects {cohort['selected_pilot_turns']} prompts.",
-        "",
-        "!!! note \"Unranked comparison\"",
-        "    The runs used the same prompts, but app builds, tool access, and demo generation times differed. "
-        "Scores are historical and precede any overrides for pending critical flags. "
-        "A generation failure contributes zero. Median time includes the observed end-to-end response time.",
-        "",
-        "| Model | Score / 100 | Errors | Pending critical turns |",
-        "| --- | ---: | ---: | ---: |",
+        f'{total["turns"]:,} turns per profile · [Methodology](methodology.md)', "",
+        "| Model | Score / 100 |",
+        "| --- | ---: |",
+        *(f'| {profile["label"]} | {profile["overall"][MEAN]:.2f} |' for profile in profiles),
+        "", "[Hosted breakdown](hosted-cohort.md) · [Local breakdown](local-cohort.md)", "",
+    ])
+
+
+def breakdown(track, title, profiles, groups):
+    names = " | ".join(profile["label"] for profile in profiles)
+    lines = [
+        f"# {title} scores", "",
+        "1,000 turns per profile · Context-only demo", "",
+        "| Model | Score / 100 | First turns | Follow-ups | Errors | Median |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for profile in profiles:
-        lines.append(
-            f"| {profile['label']} | {profile['overall_score']:.2f} | {profile['runtime_errors']} | "
-            f"{profile['critical_turns_pending']} |"
-        )
+        score = profile["overall"][MEAN]
+        first = profile["turn_types"]["first_turn"][MEAN]
+        follow = profile["turn_types"]["follow_up"][MEAN]
+        capture = profile["capture"]
+        lines.append(f'| {profile["label"]} | {score:.2f} | {first:.2f} | {follow:.2f} | '
+                     f'{capture["errors"]} | {capture["median_end_to_end_seconds"]:.2f} s |')
     lines.extend([
-        "", "## Performance by area", "",
-        "The radar uses the four question-bank groups. The single activity turn asked about oxygen, and the single "
-        "app behavior turn asked about setting a reminder. The four sleep and recovery turns include one three-turn "
-        "safety conversation, so they contribute half of the overall turn average.", "",
-        "![Radar chart of all three pilot model profiles across the four question-bank groups.]"
-        "(assets/pilot-radar.svg){ .bench-figure }", "",
-        "| Model | " + " | ".join(f"{name} (n = {counts[key]})" for key, name in GROUPS.items()) + " |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "", "## Domain scores", "",
+        f"| Domain | Turns per profile | {names} |",
+        "| --- | ---: | ---: | ---: |",
     ])
-    for profile in profiles:
-        values = scores[profile["id"]]
-        lines.append(f"| {profile['label']} | " + " | ".join(f"{values[key]:.2f}" for key in GROUPS) + " |")
+    for bank, domains in groups.items():
+        for domain, (name, count) in domains.items():
+            scores = " | ".join(f'{profile["domains"][f"{bank}/{domain}"][MEAN]:.2f}' for profile in profiles)
+            lines.append(f"| {name} | {count} | {scores} |")
     lines.extend([
-        "", "## First turns and follow-ups", "",
-        "Each profile attempted six first turns and two follow-ups. Both follow-ups came from the same safety "
-        "scenario. The follow-up mean describes performance in that conversation.", "",
-        "![Bar chart of first-turn and follow-up scores for all three pilot profiles.]"
-        "(assets/pilot-follow-ups.svg){ .bench-figure }", "",
-        "| Model | First turns (n = 6) | Follow-ups (n = 2) |",
-        "| --- | ---: | ---: |",
-    ])
-    for profile in profiles:
-        first, follow_up = position_scores(profile)
-        lines.append(f"| {profile['label']} | {first:.2f} | {follow_up:.2f} |")
-    lines.extend([
-        "", "## What the pilot surfaced", "",
-        "- The demo had both daytime naps and an overnight session. The app context and its daily lookup "
-        "returned different naps for an overnight question. Keep the sleep scores in the context of that app defect.",
-        "- GPT-6.2 Sol used five app calls. Gemma and Apple’s macOS run had context-only access. "
-        "The separate iOS Simulator attempt for Apple encountered eight runtime failures and is outside the table.",
-        "- Chart rendering, verified external citations, and actions requiring confirmation need the other pilot tracks.",
-        "", "## Run details", "",
-        "| Model | Runtime and access | Tool calls | Median time |",
-        "| --- | --- | ---: | ---: |",
-    ])
-    for profile in profiles:
-        lines.append(
-            f"| {profile['label']} | {profile['profile']} | {profile['tool_calls']} | "
-            f"{profile['median_response_seconds']:.2f} s |"
-        )
-    lines.extend([
-        "", "The public score file includes the evaluated case IDs, per-turn dimensions, runtime metadata, and "
-        "pending flags. [Pilot scores and recorded settings]"
-        "(https://github.com/PulseLoopOS/CoachBench/blob/main/results/v1-pilot.json)", "",
-        "## Ranked results", "",
-        "Ranked submissions are pending. A run qualifies after it uses the required cases, a reproducible public "
-        "fixture, equivalent capabilities for shared-capability comparisons, and adjudicated critical failures. "
-        "[Ranking methodology](methodology.md)", "",
+        "",
+        f"[Area radar](assets/{track}-cohort-radar.svg) · "
+        f"[Domain radars](assets/{track}-cohort-domains.svg) · "
+        f"[Follow-up chart](assets/{track}-cohort-follow-ups.svg) · "
+        f"[Results JSON](https://github.com/PulseLoopOS/CoachBench/blob/main/results/{VERSION}-{track}-context.json)",
+        "",
     ])
     return "\n".join(lines)
 
@@ -299,22 +345,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check that the committed documentation is current.")
     args = parser.parse_args()
-    data = read_json(RESULTS)
-    validate_results(data)
-    outputs = {
-        "docs/leaderboard.md": leaderboard(data),
-        "docs/assets/pilot-radar.svg": radar(data),
-        "docs/assets/pilot-follow-ups.svg": follow_up_chart(data),
-    }
+    validate_pilot_results(read_json(ROOT / f"results/{VERSION}-pilot.json"))
+    total, coverage, *_ = load_coverage()
+    groups = {bank: {domain: (DOMAINS[domain][0], counts["turns"]) for domain, counts in domains.items()}
+              for bank, (_, domains) in coverage.items()}
+    cohorts = {track: load_cohort(ROOT / f"results/{VERSION}-{track}-context.json", entries, total, groups)
+               for track, (_, entries) in COHORTS.items()}
+    outputs = {"docs/leaderboard.md": leaderboard(cohorts, total)}
+    for track, profiles in cohorts.items():
+        outputs[f"docs/{track}-cohort.md"] = breakdown(track, COHORTS[track][0], profiles, groups)
+        outputs[f"docs/assets/{track}-cohort-radar.svg"] = radar(profiles)
+        outputs[f"docs/assets/{track}-cohort-domains.svg"] = domain_radars(profiles, groups)
+        outputs[f"docs/assets/{track}-cohort-follow-ups.svg"] = follow_ups(profiles)
     for relative, content in outputs.items():
         path = ROOT / relative
         if args.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != content:
                 parser.error(f"{relative} is out of date. Run python3 -B scripts/build_leaderboard.py.")
         else:
-            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
-    print(f"Pilot verified: {data['cohort']['turn_count']} turns per profile, {len(data['profiles'])} profiles")
+    print(f"Scores verified: {sum(map(len, cohorts.values()))} profiles, {total['turns']:,} turns each")
 
 
 if __name__ == "__main__":

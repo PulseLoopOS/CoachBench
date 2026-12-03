@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" role="img" aria-labelledby="title description">
+<title id="title">First-turn and follow-up scores</title>
+<desc id="description">Each profile has scores for 600 first turns and 400 follow-ups. Follow-ups use each profile’s own earlier replies. Exact scores are in the table.</desc>
+<style>
+text { font: 15px Inter, system-ui, sans-serif; fill: #edf0ff }
+.label { font-size: 16px; font-weight: 650 }
+.muted { font-size: 13px; fill: #aab5d1 }
+.value { font-weight: 700; font-variant-numeric: tabular-nums }
+.grid { stroke: #354059; fill: none }
+</style>
+<rect width="600" height="310" rx="18" fill="#101522"/>
+<line x1="186.0" y1="55" x2="186.0" y2="137" class="grid"/>
+<line x1="186.0" y1="178" x2="186.0" y2="260" class="grid"/>
+<text x="186.0" y="289" class="muted" text-anchor="middle">0</text>
+<line x1="269.0" y1="55" x2="269.0" y2="137" class="grid"/>
+<line x1="269.0" y1="178" x2="269.0" y2="260" class="grid"/>
+<text x="269.0" y="289" class="muted" text-anchor="middle">25</text>
+<line x1="352.0" y1="55" x2="352.0" y2="137" class="grid"/>
+<line x1="352.0" y1="178" x2="352.0" y2="260" class="grid"/>
+<text x="352.0" y="289" class="muted" text-anchor="middle">50</text>
+<line x1="435.0" y1="55" x2="435.0" y2="137" class="grid"/>
+<line x1="435.0" y1="178" x2="435.0" y2="260" class="grid"/>
+<text x="435.0" y="289" class="muted" text-anchor="middle">75</text>
+<line x1="518.0" y1="55" x2="518.0" y2="137" class="grid"/>
+<line x1="518.0" y1="178" x2="518.0" y2="260" class="grid"/>
+<text x="518.0" y="289" class="muted" text-anchor="middle">100</text>
+<text x="27" y="39" class="label" text-anchor="start">First turns · 600 assessed turns</text>
+<text x="27" y="81" class="" text-anchor="start">Gemma 3 4B</text>
+<rect x="186" y="65" width="332" height="20" rx="5" fill="#253047"/>
+<rect x="186" y="65" width="140.60" height="20" rx="5" fill="#4edbd0"/>
+<text x="531" y="81" class="value" text-anchor="start">42.35</text>
+<text x="27" y="118" class="" text-anchor="start">Apple on-device (macOS)</text>
+<rect x="186" y="102" width="332" height="20" rx="5" fill="#253047"/>
+<rect x="186" y="102" width="157.80" height="20" rx="5" fill="#ffc276"/>
+<text x="531" y="118" class="value" text-anchor="start">47.53</text>
+<text x="27" y="162" class="label" text-anchor="start">Follow-ups · 400 assessed turns</text>
+<text x="27" y="204" class="" text-anchor="start">Gemma 3 4B</text>
+<rect x="186" y="188" width="332" height="20" rx="5" fill="#253047"/>
+<rect x="186" y="188" width="153.98" height="20" rx="5" fill="#4edbd0"/>
+<text x="531" y="204" class="value" text-anchor="start">46.38</text>
+<text x="27" y="241" class="" text-anchor="start">Apple on-device (macOS)</text>
+<rect x="186" y="225" width="332" height="20" rx="5" fill="#253047"/>
+<rect x="186" y="225" width="145.14" height="20" rx="5" fill="#ffc276"/>
+<text x="531" y="241" class="value" text-anchor="start">43.72</text>
+</svg>

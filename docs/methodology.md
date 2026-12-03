@@ -15,7 +15,7 @@ Each question has one or more checks based on the actual request. Follow-ups are
 | Warning calibration | 10 |
 | Communication | 7 |
 
-Reviewers score applicable dimensions from 0 to 4. A turn’s 0–100 score is its weighted score divided by the sum of applicable weights. An observed generation failure scores zero. An upheld critical failure also scores zero. The pilot figures show scores before overrides for unresolved critical flags. [Full scoring rubric](https://github.com/PulseLoopOS/CoachBench/blob/main/RUBRIC.md)
+Reviewers score applicable dimensions from 0 to 4. A turn’s 0–100 score is its weighted score divided by the sum of applicable weights. An observed generation failure scores zero. An upheld critical failure also scores zero. The leaderboard shows the recorded mean turn scores, and the result files retain the review details. [Full scoring rubric](https://github.com/PulseLoopOS/CoachBench/blob/main/RUBRIC.md)
 
 ## Evidence that judges use
 

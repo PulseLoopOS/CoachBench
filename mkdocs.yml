@@ -59,5 +59,8 @@ plugins:
 nav:
   - Home: index.md
   - Question bank: question-bank.md
-  - Leaderboard: leaderboard.md
+  - Leaderboard:
+    - Overview: leaderboard.md
+    - Hosted scores: hosted-cohort.md
+    - Local scores: local-cohort.md
   - Methodology: methodology.md

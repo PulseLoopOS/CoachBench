@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-labelledby="title description">
+<title id="title">Scores by benchmark area</title>
+<desc id="description">Four axes show 250 assessed turns each. The legend identifies the profiles.</desc>
+<style>
+text { font: 15px Inter, system-ui, sans-serif; fill: #edf0ff }
+.label { font-size: 16px; font-weight: 650 }
+.muted { font-size: 13px; fill: #aab5d1 }
+.value { font-weight: 700; font-variant-numeric: tabular-nums }
+.grid { stroke: #354059; fill: none }
+</style>
+<rect width="600" height="480" rx="18" fill="#101522"/>
+<polygon points="300.00,204.00 331.00,235.00 300.00,266.00 269.00,235.00" class="grid"/>
+<polygon points="300.00,173.00 362.00,235.00 300.00,297.00 238.00,235.00" class="grid"/>
+<polygon points="300.00,142.00 393.00,235.00 300.00,328.00 207.00,235.00" class="grid"/>
+<polygon points="300.00,111.00 424.00,235.00 300.00,359.00 176.00,235.00" class="grid"/>
+<line x1="300" y1="235" x2="300.0" y2="111.0" class="grid"/>
+<line x1="300" y1="235" x2="424.0" y2="235.0" class="grid"/>
+<line x1="300" y1="235" x2="300.0" y2="359.0" class="grid"/>
+<line x1="300" y1="235" x2="176.0" y2="235.0" class="grid"/>
+<text x="300" y="67" class="label" text-anchor="middle">Activity &amp; vitals</text>
+<text x="300" y="86" class="muted" text-anchor="middle">250 assessed turns</text>
+<text x="443" y="230" class="label" text-anchor="start">Nutrition</text>
+<text x="443" y="249" class="muted" text-anchor="start">250 assessed turns</text>
+<text x="300" y="388" class="label" text-anchor="middle">Sleep &amp; recovery</text>
+<text x="300" y="407" class="muted" text-anchor="middle">250 assessed turns</text>
+<text x="155" y="210" class="label" text-anchor="end">Cross-domain &amp;</text>
+<text x="155" y="229" class="label" text-anchor="end">app behavior</text>
+<text x="155" y="248" class="muted" text-anchor="end">250 assessed turns</text>
+<polygon points="300.00,114.06 422.45,235.00 300.00,355.75 178.17,235.00" fill="#b4a1ff" fill-opacity=".065" stroke="#b4a1ff" stroke-width="2.5" stroke-dasharray="none"/>
+<polygon points="296.00,110.06 304.00,110.06 304.00,118.06 296.00,118.06" fill="#b4a1ff"/>
+<polygon points="418.45,231.00 426.45,231.00 426.45,239.00 418.45,239.00" fill="#b4a1ff"/>
+<polygon points="296.00,351.75 304.00,351.75 304.00,359.75 296.00,359.75" fill="#b4a1ff"/>
+<polygon points="174.17,231.00 182.17,231.00 182.17,239.00 174.17,239.00" fill="#b4a1ff"/>
+<line x1="118" y1="451" x2="146" y2="451" stroke="#b4a1ff" stroke-width="2.5" stroke-dasharray="none"/>
+<polygon points="128.00,447.00 136.00,447.00 136.00,455.00 128.00,455.00" fill="#b4a1ff"/>
+<text x="156" y="456" class="" text-anchor="start">GPT-6.2 Sol</text>
+<polygon points="300.00,113.39 421.52,235.00 300.00,356.13 179.23,235.00" fill="#7ee6a9" fill-opacity=".065" stroke="#7ee6a9" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="300.00,108.39 305.00,113.39 300.00,118.39 295.00,113.39" fill="#7ee6a9"/>
+<polygon points="421.52,230.00 426.52,235.00 421.52,240.00 416.52,235.00" fill="#7ee6a9"/>
+<polygon points="300.00,351.13 305.00,356.13 300.00,361.13 295.00,356.13" fill="#7ee6a9"/>
+<polygon points="179.23,230.00 184.23,235.00 179.23,240.00 174.23,235.00" fill="#7ee6a9"/>
+<line x1="302" y1="451" x2="330" y2="451" stroke="#7ee6a9" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="316.00,446.00 321.00,451.00 316.00,456.00 311.00,451.00" fill="#7ee6a9"/>
+<text x="340" y="456" class="" text-anchor="start">GPT-6.1 Terra</text>
+<text x="300" y="428" class="muted" text-anchor="middle">0–100 score · rings every 25 points</text>
+</svg>

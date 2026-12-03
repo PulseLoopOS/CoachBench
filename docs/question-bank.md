@@ -76,7 +76,7 @@ The bank has 21 tags. Each count is the number of scenarios with that tag, out o
 
 ## Pilot coverage
 
-The [pilot selection](https://github.com/PulseLoopOS/CoachBench/blob/main/data/v1/pilot.json) contains 12 scenarios and 20 turns, or 2.0% of the bank. The [leaderboard](leaderboard.md) shows the recorded common-context demo pilots. Each reported pilot used 8 turns (0.8% of the bank) across 6 scenarios.
+The [pilot selection](https://github.com/PulseLoopOS/CoachBench/blob/main/data/v1/pilot.json) contains 12 scenarios and 20 turns, or 2.0% of the bank. The common-context pilot used 8 turns (0.8% of the bank) across 6 scenarios.
 
 | Pilot track | Scenarios | User turns |
 | --- | ---: | ---: |
